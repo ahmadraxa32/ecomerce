@@ -1,0 +1,67 @@
+.admin-container {
+  padding: 85px 20px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+  font-size: 18px;
+}
+
+/* Grid layout */
+.card-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-header h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.date {
+  font-size: 12px;
+  color: gray;
+}
+
+/* Body */
+.card-body p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Footer */
+.card-footer {
+  margin-top: 10px;
+  font-weight: bold;
+  color: green;
+  text-align: right;
+}

@@ -1,0 +1,58 @@
+<div *ngIf="data" class="product-container">
+
+  <div class="product-card">
+
+    <!-- Image -->
+    <div class="image-box">
+      <img [src]="data.thumbnail" alt="product image">
+    </div>
+
+    <!-- Details -->
+    <div class="details">
+
+      <h2 class="title">{{ data.title }}</h2>
+
+      <p class="desc">{{ data.description }}</p>
+
+      <div class="meta">
+        <p><b>Brand:</b> {{ data.brand }}</p>
+        <p><b>Status:</b> {{ data.availabilityStatus }}</p>
+      </div>
+
+      <!-- ⭐ Reviews -->
+      <div class="reviews-section" *ngIf="data.reviews?.length">
+
+        <h3>Customer Reviews</h3>
+
+        <div class="review" *ngFor="let review of data.reviews">
+
+          <div class="review-top">
+            <span class="name">{{ review.reviewerName }}</span>
+            <span class="rating">⭐ {{ review.rating }}/5</span>
+          </div>
+
+          <p class="comment">{{ review.comment }}</p>
+
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="price">
+        Rs {{ data.price }}
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group">
+
+        <button class="cart-btn" (click)="addToCart(data)">
+          🛒 Add to Cart
+        </button>
+
+        <button class="buy-btn" (click)="buyCart(data,id)">
+          ⚡ Buy Now
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>

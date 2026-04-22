@@ -1,0 +1,35 @@
+<div *ngIf="product" class="buy-container">
+
+  <h2>Checkout</h2>
+
+  <div class="buy-card">
+
+    <!-- Product -->
+    <img [src]="product.thumbnail">
+
+    <div class="info">
+      <h3>{{ product.title }}</h3>
+      <p>{{ product.brand }}</p>
+      <p class="price">Rs {{ product.price }}</p>
+    </div>
+
+  </div>
+
+  <!-- Quantity -->
+  <div class="qty">
+    <button (click)="decrease()">-</button>
+    <span>{{ quantity }}</span>
+    <button (click)="increase()">+</button>
+  </div>
+
+  <!-- Total -->
+  <div class="total">
+    Total: Rs {{ product.price * quantity | number:'1.2-2' }}
+  </div>
+
+  <!-- Buttons -->
+  <div class="actions">
+    <button class="buy" (click)="confirmBuy()">Confirm Buy</button>
+  </div>
+
+</div>

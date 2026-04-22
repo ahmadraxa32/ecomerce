@@ -1,0 +1,141 @@
+<!--DESKTOP NAV -->
+<nav class="navbar d-none d-lg-flex">
+
+  <div class="logo" routerLink="/">🛒 MyShop</div>
+
+  <!-- Search -->
+  <div class="search-box" *ngIf="router.url !== '/login'">
+    <form [formGroup]="searchForm">
+      <div class="input-wrapper">
+        <input type="text" placeholder="Search products..." formControlName="searchItem" (focus)="searchClicked = true">
+
+        <span class="clear-icon" *ngIf="searchForm.value.searchItem"
+          (click)="searchForm.reset(); searchResult=[]; searchClicked=false">
+          <mat-icon>close</mat-icon>
+        </span>
+
+        <span class="search-icon">
+          <mat-icon>search</mat-icon>
+        </span>
+      </div>
+    </form>
+
+    <!-- Dropdown -->
+    <div class="dropdown" *ngIf="searchClicked">
+      <div *ngIf="searchResult.length > 0">
+        <div class="dropdown-item" *ngFor="let p of searchResult; let i = index" (click)="logProduct(p)"
+          [class.active]="i === activeIndex">
+
+          <img [src]="p.thumbnail">
+
+          <div class="dropdown-text">
+            <span [innerHTML]="highlight(p.title)"></span>
+            <h5>RS: {{p.price}}</h5>
+          </div>
+
+        </div>
+      </div>
+
+      <div *ngIf="checkNoResult()" class="no-result">
+        No products found
+      </div>
+    </div>
+  </div>
+
+  <!-- Links -->
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+    <a>Products</a>
+    <a routerLink="categories">Categories</a>
+  </div>
+
+  <!-- Icons -->
+  <div class="icons">
+    <span class="cart" routerLink="/cart">
+      <mat-icon>shopping_cart</mat-icon>
+      <sup>{{cartCount}}</sup>
+    </span>
+
+    <button *ngIf="!(loginStatus$ | async)" routerLink="/login">
+      <mat-icon>login</mat-icon>
+    </button>
+
+    <button *ngIf="loginStatus$ | async" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+
+</nav>
+<!--MOBILE-Nav-->
+<nav class="mobile-nav d-lg-none">
+
+  <!-- Hamburger -->
+  <button class="menu-btn" type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <!-- Logo -->
+  <div class="logo" routerLink="/">🛒 MyShop</div>
+
+  <!-- Search -->
+  <div class="mobile-search">
+    <input type="text"
+           placeholder="Search..."
+           [formControl]="searchForm.controls['searchItem']"
+           (focus)="searchClicked = true">
+  </div>
+
+  <!-- Cart -->
+  <span class="cart" routerLink="/cart">
+    <mat-icon>shopping_cart</mat-icon>
+    <sup>{{cartCount}}</sup>
+  </span>
+
+</nav>
+<!--MOBILE DROPDOWN-->
+<div class="dropdown mobile-dropdown" *ngIf="searchClicked && searchResult.length > 0">
+
+  <div class="dropdown-item"
+       *ngFor="let p of searchResult; let i = index"
+       (click)="logProduct(p)"
+       [class.active]="i === activeIndex">
+
+    <img [src]="p.thumbnail">
+
+    <div class="dropdown-text">
+      <span [innerHTML]="highlight(p.title)"></span>
+      <h5>RS: {{p.price}}</h5>
+    </div>
+
+  </div>
+
+</div>
+
+<!--  MOBILE MENU -->
+<div class="offcanvas offcanvas-start" id="mobileMenu" #mobileMenu >
+
+  <div class="offcanvas-header">
+    <h5>🛒 MyShop</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body" style="background-color: #2c3e50;">
+
+    <a routerLink="/" class="menu-link" (click)="closeMobileMenu(mobileMenu)">Home</a>
+    <a class="menu-link" (click)="closeMobileMenu(mobileMenu)"> Products</a>
+    <a class="menu-link" (click)="closeMobileMenu(mobileMenu)" routerLink="categories">Categories</a>
+
+    <hr>
+
+    <button *ngIf="!(loginStatus$ | async)" routerLink="/login" class="btn btn-primary w-100">
+      Login
+    </button>
+
+    <button *ngIf="loginStatus$ | async" (click)="logout()" class="btn btn-danger w-100">
+      Logout
+    </button>
+
+  </div>
+</div>

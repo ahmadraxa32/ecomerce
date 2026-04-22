@@ -1,0 +1,65 @@
+.buy-container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.buy-card {
+  display: flex;
+  gap: 15px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.buy-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.info {
+  flex: 1;
+}
+
+.price {
+  font-weight: bold;
+  color: green;
+}
+
+.qty {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.qty button {
+  padding: 5px 12px;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.total {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+
+.buy {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #28a745;
+  color: white;
+  border-radius: 6px;
+}

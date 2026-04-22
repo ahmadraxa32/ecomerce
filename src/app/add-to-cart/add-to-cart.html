@@ -1,0 +1,37 @@
+<div class="cart-container" *ngIf="cartItems.length > 0; else empty">
+
+  <h2>Your Cart</h2>
+
+  <div class="cart-item" *ngFor="let item of cartItems">
+
+    <img [src]="item?.thumbnail" alt="product">
+
+    <div class="info">
+      <h4>{{ item.title }}</h4>
+      <p>Rs {{ item.price }}</p>
+
+      <div class="qty">
+        <button (click)="decrease(item)">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increase(item)">+</button>
+      </div>
+    </div>
+
+    <button class="remove" (click)="remove_cart(item)">
+      ❌
+    </button>
+
+  </div>
+
+  <div class="total">
+    <span>Total: Rs {{ total }}</span>
+    <button class="buy" (click)="confirmBuy()">Confirm Buy</button>
+  </div>
+
+</div>
+
+<ng-template #empty>
+  <div class="empty">
+    <h3>🛒 Your cart is empty</h3>
+  </div>
+</ng-template>

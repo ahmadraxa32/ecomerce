@@ -1,0 +1,168 @@
+.product-container {
+  display: flex;
+  justify-content: center;
+  padding: 90px;
+  background: #f5f7fb;
+  min-height: 70vh;
+}
+
+.product-card {
+  display: flex;
+  gap: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  max-height: auto;
+  width: 100%;
+  height: 100%;
+}
+
+.image-box img {
+  width: 320px;
+  height: 320px;
+  object-fit: contain;
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #222;
+}
+
+.desc {
+  color: #666;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.meta p {
+  margin: 3px 0;
+  color: #444;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2e7d32;
+  margin: 15px 0;
+}
+
+/* ⭐ Reviews */
+.reviews-section {
+  margin-top: 15px;
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+.reviews-section h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.review {
+  background: #fafafa;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border-left: 3px solid #2874f0;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.name {
+  color: #333;
+}
+
+.rating {
+  color: #ff9800;
+}
+
+.comment {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.cart-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #ff9900;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cart-btn:hover {
+  background: #e68900;
+}
+
+.buy-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #2874f0;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.buy-btn:hover {
+  background: #0f5bd6;
+}
+@media (max-width: 768px) {
+
+  .product-container {
+    padding: 80px 10px;
+  }
+
+  .product-card {
+    flex-direction: column; /* 🔥 stack */
+    align-items: center;
+    text-align: center;
+  }
+
+  .image-box img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+  }
+
+  .details {
+    width: 100%;
+  }
+
+  .btn-group {
+    flex-direction: column
+  }
+
+  .cart-btn,
+  .buy-btn {
+    width: 100%;
+  }
+
+}

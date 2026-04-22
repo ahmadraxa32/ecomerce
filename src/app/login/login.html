@@ -1,0 +1,47 @@
+<div class="login-container">
+
+  <form class="login-form" (ngSubmit)="login()">
+
+    <h2>Login</h2>
+
+    <!-- Email -->
+    <div class="input-group">
+      <label>Enter Email</label>
+      <input
+        type="email"
+        placeholder="Enter Email"
+        [(ngModel)]="FormEmail"
+        name="email"
+        required
+      >
+    </div>
+
+    <!-- Password -->
+    <div class="input-group password-group">
+
+      <div class="password-wrapper">
+                   <label for="">Enter password</label>
+
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Enter Password"
+          [(ngModel)]="FormPassword"
+          name="password"
+          required
+        >
+
+        <!-- 👁 Eye Button -->
+        <span class="eye" (click)="togglePassword()">
+          <mat-icon>
+            {{ showPassword ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </span>
+      </div>
+
+    </div>
+
+    <button type="submit">Login</button>
+
+  </form>
+
+</div>

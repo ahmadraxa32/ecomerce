@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="card" *ngFor="let product of Products" (click)="logProduct(product)">
+
+    <!-- Image -->
+    <div class="image-box">
+      <img [src]="product.thumbnail" [alt]="product.title">
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h2 class="title">{{ product.title }}</h2>
+      <p class="desc">{{ product.description }}</p>
+
+      <p class="brand"><b>Brand:</b> {{ product.brand }}</p>
+
+      <!-- Rating -->
+      <p class="rating">⭐ {{ product.rating }}</p>
+
+      <!-- Price -->
+      <div class="price-box">
+        <span class="price">Rs {{ product.price }}</span>
+        <span class="discount" *ngIf="product.discountPercentage">
+          -{{ product.discountPercentage }}%
+        </span>
+      </div>
+
+      <!-- Stock -->
+      <p
+        class="stock"
+        [ngClass]="{'in-stock': product.stock > 0, 'out-stock': product.stock === 0}">
+        {{ product.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+      </p>
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>

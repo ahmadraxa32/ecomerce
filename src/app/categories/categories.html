@@ -1,0 +1,24 @@
+<div class="categories-container">
+
+  <div *ngFor="let category of objectKeys(groupedProducts)" class="category-section">
+
+    <h2 class="category-title">{{ category }}</h2>
+
+    <div class="products-grid">
+
+      <div class="product-card" *ngFor="let p of groupedProducts[category]" (click)="logProduct(p)">
+
+        <img [src]="p.thumbnail" alt="product image">
+
+        <div class="product-info">
+          <h4>{{ p.title }}</h4>
+          <p class="price">RS: {{ p.price }}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

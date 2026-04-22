@@ -1,0 +1,35 @@
+<div class="admin-container">
+
+  <h2>Admin Dashboard</h2>
+
+  <!-- No Data -->
+  <div *ngIf="PurchasedProductPrice.length === 0" class="empty">
+    No purchase history found
+  </div>
+
+  <!-- Cards -->
+  <div class="card-wrapper" *ngIf="PurchasedProductPrice.length > 0">
+
+    <div class="card" *ngFor="let item of PurchasedProductPrice; let i = index">
+
+      <div class="card-header">
+        <h3>#{{ i + 1 }} - {{ item.productName }}</h3>
+        <span class="date">{{ item.loginDate }}</span>
+      </div>
+
+      <div class="card-body">
+        <p><strong>User:</strong> {{ item.username }}</p>
+        <p><strong>Email:</strong> {{ item.email }}</p>
+        <p><strong>Price:</strong> ${{ item.price }}</p>
+        <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+      </div>
+
+      <div class="card-footer">
+        Total: ${{ item.price * item.quantity }}
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
