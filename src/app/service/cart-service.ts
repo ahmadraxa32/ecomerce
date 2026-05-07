@@ -29,7 +29,6 @@ export class CartService {
     this.cartCount.next(count);
   }
 
-  // 🔥 ADD THIS
   clearCart() {
     localStorage.removeItem("CartItems");
     this.cartCount.next(0);

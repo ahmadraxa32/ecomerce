@@ -14,10 +14,11 @@ import { Router } from '@angular/router';
 })
 export class AddToCart {
   cartItems: any[] = [];
-  total:number = 0
-  constructor(private cartService: CartService,
-    private ecomerceService:EcomerceService,
-    private router:Router,
+  total: number = 0;
+  constructor(
+    private cartService: CartService,
+    private ecomerceService: EcomerceService,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -34,15 +35,19 @@ export class AddToCart {
   }
 
   increase(item: any) {
+    if (item.quantity >= item.stock) {
+      alert('❌ Stock limit reached');
+      return;
+    }
     item.quantity++;
     this.saveCart();
-    this.getTotal()
+    this.getTotal();
   }
 
   decrease(item: any) {
     if (item.quantity > 1) {
       item.quantity--;
-      this.getTotal()
+      this.getTotal();
     } else {
       this.remove_cart(item);
     }
@@ -50,64 +55,71 @@ export class AddToCart {
   }
 
   remove_cart(product: any) {
-    this.cartItems = this.cartItems.filter(
-      (p: any) => p.id !== product.id
-    );
+    this.cartItems = this.cartItems.filter((p: any) => p.id !== product.id);
 
     this.saveCart();
   }
 
   getTotal() {
-     this.total= this.cartItems.reduce(
-      (t, i) => t + i.price * i.quantity,
-      0
-    );
-      this.total = Number(this.total.toFixed(2));
+    this.total = this.cartItems.reduce((t, i) => t + i.price * i.quantity, 0);
+    this.total = Number(this.total.toFixed(2));
   }
-confirmBuy() {
-
-  if (this.cartItems.length === 0) {
-    alert("Cart is empty!");
-    return;
-  }
-
-  const user = JSON.parse(localStorage.getItem('loggedUser') || '{}');
-
-  let history = this.ecomerceService.LoadBuyProduct();
-
-  this.cartItems.forEach((product: any) => {
-
-    const newOrder = {
-      username: user.username,
-      email: user.email,
-      productName: product.title,
-      price: product.price,
-      quantity: product.quantity,
-      loginDate: new Date().toLocaleString()
-    };
-
-    const existing = history.find((item: any) =>
-      item.email === newOrder.email &&
-      item.productName === newOrder.productName
-    );
-
-    if (existing) {
-      existing.quantity += newOrder.quantity;
-      existing.loginDate = newOrder.loginDate;
-    } else {
-      history.push(newOrder);
+  confirmBuy() {
+    if (this.cartItems.length === 0) {
+      alert('Cart is empty!');
+      return;
     }
 
-  });
+    const user = JSON.parse(localStorage.getItem('loggedUser') || '{}');
 
-  this.ecomerceService.SaveBuyProduct(history);
+    let history = this.ecomerceService.LoadBuyProduct();
 
-  // 🧹 clear cart
-  this.cartItems = [];
-  this.cartService.saveCart([]);
-  this.total = 0;
+    this.cartItems.forEach((product: any) => {
+      if (product.quantity > product.stock) {
+        alert(`❌ Not enough stock for ${product.title}`);
+        return;
+      }
+      const newOrder = {
+        username: user.username,
+        email: user.email,
+        productName: product.title,
+        price: product.price,
+        quantity: product.quantity,
+        loginDate: new Date().toLocaleString(),
+      };
 
-  alert("Order placed successfully!");
-  this.router.navigate(["/"]);
-}
+      const existing = history.find(
+        (item: any) => item.email === newOrder.email && item.productName === newOrder.productName,
+      );
+
+      if (existing) {
+        existing.quantity += newOrder.quantity;
+        existing.loginDate = newOrder.loginDate;
+      } else {
+        history.push(newOrder);
+      }
+    });
+
+    this.ecomerceService.SaveBuyProduct(history);
+    const savedProducts = JSON.parse(localStorage.getItem('SavedProducts') || '[]');
+
+    this.cartItems.forEach((cartItem: any) => {
+      const product = savedProducts.find((p: any) => p.id === cartItem.id);
+
+      if (product) {
+        product.stock -= cartItem.quantity;
+
+        if (product.stock < 0) product.stock = 0;
+      }
+    });
+
+    localStorage.setItem('SavedProducts', JSON.stringify(savedProducts));
+
+    this.cartItems = [];
+    this.cartService.saveCart([]);
+    this.total = 0;
+
+    alert('Order placed successfully!');
+    this.router.navigate(['/']);
+  }
 }

@@ -21,7 +21,7 @@
     </form>
 
     <!-- Dropdown -->
-    <div class="dropdown" *ngIf="searchClicked">
+    <div class="dropdown d-none d-lg-block" *ngIf="searchClicked">
       <div *ngIf="searchResult.length > 0">
         <div class="dropdown-item" *ngFor="let p of searchResult; let i = index" (click)="logProduct(p)"
           [class.active]="i === activeIndex">
@@ -47,6 +47,7 @@
     <a routerLink="/">Home</a>
     <a>Products</a>
     <a routerLink="categories">Categories</a>
+    <a routerLink="admin">Admin</a>
   </div>
 
   <!-- Icons -->
@@ -70,9 +71,7 @@
 <nav class="mobile-nav d-lg-none">
 
   <!-- Hamburger -->
-  <button class="menu-btn" type="button"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#mobileMenu">
+  <button class="menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
     <mat-icon>menu</mat-icon>
   </button>
 
@@ -81,10 +80,8 @@
 
   <!-- Search -->
   <div class="mobile-search">
-    <input type="text"
-           placeholder="Search..."
-           [formControl]="searchForm.controls['searchItem']"
-           (focus)="searchClicked = true">
+    <input type="text" placeholder="Search..." [formControl]="searchForm.controls['searchItem']"
+      (focus)="searchClicked = true">
   </div>
 
   <!-- Cart -->
@@ -95,12 +92,9 @@
 
 </nav>
 <!--MOBILE DROPDOWN-->
-<div class="dropdown mobile-dropdown" *ngIf="searchClicked && searchResult.length > 0">
-
-  <div class="dropdown-item"
-       *ngFor="let p of searchResult; let i = index"
-       (click)="logProduct(p)"
-       [class.active]="i === activeIndex">
+<div class="dropdown mobile-dropdown d-lg-none" *ngIf="searchClicked && searchResult.length > 0">
+  <div class="dropdown-item" *ngFor="let p of searchResult; let i = index" (click)="logProduct(p)"
+    [class.active]="i === activeIndex">
 
     <img [src]="p.thumbnail">
 
@@ -114,7 +108,7 @@
 </div>
 
 <!--  MOBILE MENU -->
-<div class="offcanvas offcanvas-start" id="mobileMenu" #mobileMenu >
+<div class="offcanvas offcanvas-start" id="mobileMenu" #mobileMenu>
 
   <div class="offcanvas-header">
     <h5>🛒 MyShop</h5>
