@@ -15,11 +15,11 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   {
     path: 'categories',
-    loadChildren: () => import('./categories/categories').then((m) => m.Categories),
+    loadComponent: () => import('./categories/categories').then((m) => m.Categories),
   },
   {
-    path:'admin',
- loadComponent: () =>
-    import('./admin/admin').then(c => c.Admin),canActivate:[adminGuard]
-  }
+    path: 'admin',
+    loadComponent: () => import('./admin/admin').then((c) => c.Admin),
+    canActivate: [adminGuard],
+  },
 ];

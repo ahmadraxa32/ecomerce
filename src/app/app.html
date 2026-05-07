@@ -1,2 +1,5 @@
 <app-nav></app-nav>
+<div class="spinner-overlay" *ngIf="loader.loading$ | async">
+  <div class="spinner"></div>
+</div>
 <router-outlet></router-outlet>
